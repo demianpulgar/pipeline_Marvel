@@ -1,0 +1,58 @@
+# ─────────────────────────────────────────────────────────────────
+# Marvel Characters Pipeline  –  docker-compose.yml
+# ─────────────────────────────────────────────────────────────────
+# Servicios:
+#   pipeline  → ejecuta el pipeline y termina (exit 0).
+#   test      → corre pytest y sale con el código de resultado.
+#
+# Volúmenes persistentes:
+#   ./data/output    → artefactos CSV / JSON finales.
+#   ./data/processed → Parquet intermedios.
+#   ./logs           → logs del pipeline.
+# ─────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Pipeline principal ────────────────────────────────────────
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: marvel_pipeline
+    image: marvel-pipeline:latest
+    environment:
+      - PIPELINE_INPUT=/app/data/raw/marvel_characters_dataset.csv
+      - PIPELINE_OUTPUT=/app/data/output
+      - PIPELINE_PROCESSED=/app/data/processed
+    volumes:
+      # Montar datos de entrada (permite usar tu propio CSV)
+      - ./data/raw:/app/data/raw:ro
+      # Artefactos de salida (persistidos en tu máquina)
+      - ./data/output:/app/data/output
+      - ./data/processed:/app/data/processed
+      - ./logs:/app/logs
+    restart: "no"         # el pipeline termina solo; no reiniciar
+    command: ["python", "/app/src/pipeline.py"]
+
+  # ── Suite de tests ────────────────────────────────────────────
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: marvel_tests
+    image: marvel-pipeline:latest
+    environment:
+      - PYTHONPATH=/app/src:/build/packages
+    volumes:
+      - ./logs:/app/logs
+    restart: "no"
+    command: >
+      python -m pytest /app/tests/ -v
+      --tb=short
+      --cov=/app/src
+      --cov-report=term-missing
+      --cov-report=html:/app/logs/coverage_html
+    profiles:
+      - test    # ejecutar con: docker compose --profile test up test

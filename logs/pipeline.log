@@ -1,0 +1,39 @@
+2026-05-14 21:18:38 | INFO     | __main__                  | ============================================================
+2026-05-14 21:18:38 | INFO     | __main__                  |   MARVEL PIPELINE  –  inicio
+2026-05-14 21:18:38 | INFO     | __main__                  | ============================================================
+2026-05-14 21:18:38 | INFO     | timer                     | ▶ Ingesta – inicio
+2026-05-14 21:18:38 | INFO     | ingestion                 | Encoding detectado: Windows-1252 (confianza=73%)
+2026-05-14 21:18:38 | INFO     | ingestion                 | CSV cargado → 45 filas × 6 columnas (3.6 KB) desde 'marvel_characters_dataset.csv'
+2026-05-14 21:18:38 | INFO     | ingestion                 | Nulos por columna (raw):
+Powers         0
+Role           0
+Character      0
+Power Level    0
+Real Name      0
+Affiliation    0
+2026-05-14 21:18:38 | INFO     | ingestion                 | Validación de esquema: OK ✓
+2026-05-14 21:18:38 | INFO     | timer                     | ✔ Ingesta – completado en 0.040s
+2026-05-14 21:18:38 | INFO     | timer                     | ▶ Limpieza – inicio
+2026-05-14 21:18:38 | WARNING  | cleaning                  | Duplicados eliminados: 1
+2026-05-14 21:18:38 | INFO     | cleaning                  | Limpieza completada → 44 filas (original=45, eliminados=1)
+2026-05-14 21:18:38 | INFO     | timer                     | ✔ Limpieza – completado en 0.005s
+2026-05-14 21:18:38 | INFO     | timer                     | ▶ Transformación – inicio
+2026-05-14 21:18:38 | INFO     | transform                 | One-hot → 3 cols de Role, 10 cols de Affiliation
+2026-05-14 21:18:38 | INFO     | transform                 | TF-IDF → 20 features generados
+2026-05-14 21:18:38 | INFO     | transform                 | Transformación completada → 44 filas × 43 columnas
+2026-05-14 21:18:38 | INFO     | timer                     | ✔ Transformación – completado en 0.005s
+2026-05-14 21:18:38 | INFO     | timer                     | ▶ Análisis – inicio
+2026-05-14 21:18:38 | INFO     | analysis                  | Análisis completado → 44 personajes, 10 afiliaciones, avg_powers=1.98
+2026-05-14 21:18:38 | INFO     | analysis                  | Top 5 poderes: superhuman strength, regeneration, enhanced strength, durability, flight
+2026-05-14 21:18:38 | INFO     | timer                     | ✔ Análisis – completado en 0.006s
+2026-05-14 21:18:38 | INFO     | timer                     | ▶ Exportación – inicio
+2026-05-14 21:18:38 | INFO     | export                    | Parquet clean → /app/data/processed/clean_data.parquet
+2026-05-14 21:18:38 | INFO     | export                    | CSV clean → /app/data/output/clean_data.csv
+2026-05-14 21:18:38 | INFO     | export                    | Parquet features → /app/data/processed/features.parquet
+2026-05-14 21:18:38 | INFO     | export                    | JSON report → /app/data/output/report.json
+2026-05-14 21:18:38 | INFO     | export                    | CSV top_powers → /app/data/output/top_powers.csv
+2026-05-14 21:18:38 | INFO     | export                    | Exportación completa: 5 artefactos guardados.
+2026-05-14 21:18:38 | INFO     | timer                     | ✔ Exportación – completado en 0.119s
+2026-05-14 21:18:38 | INFO     | __main__                  | ============================================================
+2026-05-14 21:18:38 | INFO     | __main__                  |   Pipeline completado en 0.18s
+2026-05-14 21:18:38 | INFO     | __main__                  | ============================================================

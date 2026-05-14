@@ -1,0 +1,208 @@
+{
+  "dataset_summary": {
+    "total_characters": 44,
+    "unique_affiliations": 10,
+    "unique_roles": 3,
+    "avg_powers_per_character": 1.98
+  },
+  "role_distribution": {
+    "Hero": 34,
+    "Villain": 8,
+    "Antihero": 2
+  },
+  "affiliation_distribution": {
+    "Avengers": 22,
+    "Defenders": 4,
+    "Fantastic Four": 4,
+    "Sinister Six": 4,
+    "Guardians of the Galaxy": 3,
+    "Villain": 3,
+    "X-Men": 1,
+    "X-Force": 1,
+    "Inhumans": 1,
+    "Hydra": 1
+  },
+  "power_level_distribution": {
+    "Low": 44,
+    "Medium": 0,
+    "High": 0,
+    "Cosmic": 0
+  },
+  "top_10_powers": [
+    {
+      "power": "superhuman strength",
+      "count": 16
+    },
+    {
+      "power": "regeneration",
+      "count": 4
+    },
+    {
+      "power": "enhanced strength",
+      "count": 3
+    },
+    {
+      "power": "durability",
+      "count": 3
+    },
+    {
+      "power": "flight",
+      "count": 3
+    },
+    {
+      "power": "magic",
+      "count": 2
+    },
+    {
+      "power": "enhanced senses",
+      "count": 2
+    },
+    {
+      "power": "magical powers",
+      "count": 2
+    },
+    {
+      "power": "skilled combatant",
+      "count": 2
+    },
+    {
+      "power": "tentacle control",
+      "count": 2
+    }
+  ],
+  "top_10_characters_by_powers": [
+    {
+      "Character": "Captain Marvel",
+      "Affiliation": "Avengers",
+      "Role": "Hero",
+      "power_count": 3
+    },
+    {
+      "Character": "Ultron",
+      "Affiliation": "Hydra",
+      "Role": "Villain",
+      "power_count": 3
+    },
+    {
+      "Character": "Venom",
+      "Affiliation": "Avengers",
+      "Role": "Antihero",
+      "power_count": 2
+    },
+    {
+      "Character": "Silver Surfer",
+      "Affiliation": "Inhumans",
+      "Role": "Hero",
+      "power_count": 2
+    },
+    {
+      "Character": "Falcon",
+      "Affiliation": "Avengers",
+      "Role": "Hero",
+      "power_count": 2
+    },
+    {
+      "Character": "Shang-Chi",
+      "Affiliation": "Avengers",
+      "Role": "Hero",
+      "power_count": 2
+    },
+    {
+      "Character": "Moon Knight",
+      "Affiliation": "Avengers",
+      "Role": "Hero",
+      "power_count": 2
+    },
+    {
+      "Character": "Elektra",
+      "Affiliation": "Defenders",
+      "Role": "Hero",
+      "power_count": 2
+    },
+    {
+      "Character": "Mantis",
+      "Affiliation": "Avengers",
+      "Role": "Hero",
+      "power_count": 2
+    },
+    {
+      "Character": "Valkyrie",
+      "Affiliation": "Defenders",
+      "Role": "Hero",
+      "power_count": 2
+    }
+  ],
+  "affiliation_power_stats": [
+    {
+      "Affiliation": "Hydra",
+      "count": 1,
+      "mean": 3.0,
+      "max": 3,
+      "min": 3
+    },
+    {
+      "Affiliation": "Avengers",
+      "count": 22,
+      "mean": 2.0,
+      "max": 3,
+      "min": 1
+    },
+    {
+      "Affiliation": "Defenders",
+      "count": 4,
+      "mean": 2.0,
+      "max": 2,
+      "min": 2
+    },
+    {
+      "Affiliation": "Fantastic Four",
+      "count": 4,
+      "mean": 2.0,
+      "max": 2,
+      "min": 2
+    },
+    {
+      "Affiliation": "Inhumans",
+      "count": 1,
+      "mean": 2.0,
+      "max": 2,
+      "min": 2
+    },
+    {
+      "Affiliation": "Sinister Six",
+      "count": 4,
+      "mean": 2.0,
+      "max": 2,
+      "min": 2
+    },
+    {
+      "Affiliation": "X-Force",
+      "count": 1,
+      "mean": 2.0,
+      "max": 2,
+      "min": 2
+    },
+    {
+      "Affiliation": "X-Men",
+      "count": 1,
+      "mean": 2.0,
+      "max": 2,
+      "min": 2
+    },
+    {
+      "Affiliation": "Guardians of the Galaxy",
+      "count": 3,
+      "mean": 1.6666666666666667,
+      "max": 2,
+      "min": 1
+    },
+    {
+      "Affiliation": "Villain",
+      "count": 3,
+      "mean": 1.6666666666666667,
+      "max": 2,
+      "min": 1
+    }
+  ],
+  "correlation_power_level_vs_count": null
+}
